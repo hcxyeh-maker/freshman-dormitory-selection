@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>新生选寝系统</title>
+    <link rel="stylesheet" href="/styles.css?v=20260605-layout7" />
+  </head>
+  <body>
+    <main id="loginView" class="login-view">
+      <section class="login-panel" aria-label="管理员登录">
+        <div class="brand-mark">寝</div>
+        <h1>新生选寝系统</h1>
+        <p>按需收集 · 智能匹配 · 人工干预</p>
+        <form id="loginForm" class="login-form">
+          <label>
+            <span>账号</span>
+            <input id="username" autocomplete="username" value="admin" />
+          </label>
+          <label>
+            <span>密码</span>
+            <input id="password" type="password" autocomplete="current-password" value="admin123" />
+          </label>
+          <button type="submit" class="primary full">进入控制台</button>
+        </form>
+      </section>
+    </main>
+
+    <main id="appView" class="app-view hidden">
+      <header class="topbar">
+        <div class="title-block">
+          <div class="brand-mark small">寝</div>
+          <div>
+            <h1>新生选寝系统</h1>
+            <p id="generatedAt">等待导入数据</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button id="demoBtn" class="ghost">使用示例数据</button>
+          <a class="ghost link-button" href="/api/sample-official.xlsx">官方名单示例</a>
+          <a class="ghost link-button" href="/api/sample-survey.xlsx">问卷表示例</a>
+          <button id="saveVersionBtn" class="ghost">保存版本</button>
+          <button id="exportBtn" class="primary">导出 Excel</button>
+        </div>
+      </header>
+
+      <section class="stats-strip" aria-label="系统状态">
+        <div><strong id="totalCount">0</strong><span>新生</span></div>
+        <div><strong id="roomCount">0</strong><span>寝室</span></div>
+        <div><strong id="suspendedCount">0</strong><span>混寝挂起</span></div>
+        <div><strong id="conflictCount">0</strong><span>冲突寝室</span></div>
+        <div><strong id="versionCount">0</strong><span>已存版本</span></div>
+      </section>
+
+      <div class="workspace">
+        <aside class="left-pane">
+          <section class="pane-section">
+            <h2>数据导入</h2>
+            <form id="uploadForm" class="upload-form">
+              <label>
+                <span>官方新生基本信息表</span>
+                <input id="officialFile" name="official" type="file" accept=".xlsx,.xlsm,.csv,.tsv" />
+              </label>
+              <label>
+                <span>问卷星意向表</span>
+                <input id="surveyFile" name="survey" type="file" accept=".xlsx,.xlsm,.csv,.tsv" />
+              </label>
+              <label>
+                <span>每寝人数</span>
+                <input id="roomSize" name="roomSize" type="number" min="2" max="8" value="4" />
+              </label>
+              <button type="submit" class="primary full">导入并智能匹配</button>
+            </form>
+          </section>
+
+          <section class="pane-section">
+            <div class="section-head">
+              <h2>版本</h2>
+              <button id="deleteVersionBtn" class="text-button">删除</button>
+            </div>
+            <select id="versionSelect"></select>
+            <button id="restoreVersionBtn" class="ghost full">恢复所选版本</button>
+          </section>
+
+          <section class="pane-section grow">
+            <h2>混寝挂起池</h2>
+            <div id="adviceList" class="advice-list"></div>
+            <div id="suspendedPool" class="suspended-pool drop-zone" data-drop-zone="suspended"></div>
+          </section>
+        </aside>
+
+        <section class="board-pane">
+          <div class="board-controls">
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-gender="全部">全部</button>
+              <button class="tab" data-gender="男">男生</button>
+              <button class="tab" data-gender="女">女生</button>
+              <button class="tab" data-gender="风险">只看风险</button>
+            </div>
+            <label class="search-box">
+              <span>搜索</span>
+              <input id="searchInput" placeholder="姓名 / 学号 / 城市" />
+            </label>
+          </div>
+          <div id="emptyState" class="empty-state">
+            <h2>请导入两张表，或先使用示例数据</h2>
+            <p>系统会按学号合并官方名单与问卷表，自动生成 4 人寝方案和混寝挂起名单。</p>
+          </div>
+          <div id="roomGrid" class="room-grid"></div>
+        </section>
+
+        <aside class="right-pane">
+          <section class="pane-section">
+            <h2>个人画像</h2>
+            <div id="studentDetail" class="student-detail muted">单击学生卡片查看表单填写结果。</div>
+          </section>
+          <section class="pane-section grow">
+            <h2>系统提示</h2>
+            <div id="warningList" class="warning-list"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js?v=20260605-layout7"></script>
+  </body>
+</html>

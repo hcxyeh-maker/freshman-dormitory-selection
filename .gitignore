@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+server.err.log
+server.out.log
+*.zip
+_test_export.xlsx
